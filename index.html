@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EverTrust Cooperative — Save. Grow. Thrive.</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Fraunces:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#07090F;
+  --navy:#0C0F1A;
+  --card:#101420;
+  --card2:#141828;
+  --gold:#B8960C;
+  --gold2:#D4AF37;
+  --gold-light:#F0D060;
+  --green:#1DB88A;
+  --green-dim:#0F8F68;
+  --border:rgba(212,175,55,0.14);
+  --border2:rgba(255,255,255,0.06);
+  --text:#EDF0F7;
+  --muted:#6B7280;
+  --muted2:#9CA3AF;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;min-height:100vh}
+
+/* PAGE SYSTEM */
+.page{display:none;min-height:100vh;animation:fadeIn .5s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;padding:18px 40px;display:flex;align-items:center;justify-content:space-between;background:rgba(7,9,15,0.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border2)}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:32px;height:32px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:0.9rem;font-weight:700;color:#000}
+.logo-text{font-family:'Fraunces',serif;font-size:1.15rem;font-weight:600;letter-spacing:-0.3px}
+.logo-text span{color:var(--gold2)}
+.nav-right{display:flex;align-items:center;gap:16px}
+.nav-link{color:var(--muted2);font-size:0.82rem;font-weight:500;cursor:pointer;transition:color .2s;background:none;border:none;font-family:'Sora',sans-serif}
+.nav-link:hover{color:var(--text)}
+.nav-cta{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;border:none;padding:9px 22px;border-radius:8px;font-family:'Sora',sans-serif;font-weight:600;font-size:0.82rem;cursor:pointer;transition:opacity .2s,transform .15s}
+.nav-cta:hover{opacity:0.88;transform:translateY(-1px)}
+
+/* ── LANDING PAGE ── */
+
+/* HERO */
+.hero{padding:100px 40px 80px;max-width:1100px;margin:0 auto;position:relative}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(212,175,55,0.08);border:1px solid rgba(212,175,55,0.2);color:var(--gold2);font-size:0.72rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;padding:7px 16px;border-radius:100px;margin-bottom:28px}
+.badge-dot{width:5px;height:5px;background:var(--green);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.7)}}
+.hero h1{font-family:'Fraunces',serif;font-size:clamp(2.8rem,6vw,5.2rem);font-weight:700;line-height:1.05;letter-spacing:-1.5px;margin-bottom:22px;max-width:700px}
+.hero h1 em{font-style:italic;color:var(--gold2)}
+.hero-sub{color:var(--muted2);font-size:1.05rem;line-height:1.8;max-width:520px;margin-bottom:40px;font-weight:300}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:64px}
+.btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;border:none;padding:15px 34px;border-radius:10px;font-family:'Sora',sans-serif;font-weight:700;font-size:0.95rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:0 0 40px rgba(212,175,55,0.25);transition:transform .2s,box-shadow .2s}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 0 60px rgba(212,175,55,0.4)}
+.btn-secondary{background:transparent;color:var(--text);border:1px solid var(--border2);padding:15px 28px;border-radius:10px;font-family:'Sora',sans-serif;font-weight:500;font-size:0.95rem;cursor:pointer;transition:border-color .2s,background .2s}
+.btn-secondary:hover{border-color:rgba(212,175,55,0.3);background:rgba(212,175,55,0.04)}
+
+/* STATS ROW */
+.stats-row{display:flex;gap:0;border-top:1px solid var(--border2);border-bottom:1px solid var(--border2);background:var(--navy)}
+.stat{padding:28px 40px;flex:1;border-right:1px solid var(--border2)}
+.stat:last-child{border-right:none}
+.stat-n{font-family:'Fraunces',serif;font-size:2rem;font-weight:700;color:var(--gold2);display:block;margin-bottom:4px}
+.stat-l{font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px}
+
+/* FEATURES */
+.features{padding:90px 40px;max-width:1100px;margin:0 auto}
+.section-header{margin-bottom:52px}
+.section-tag{font-size:0.68rem;font-weight:600;text-transform:uppercase;letter-spacing:3px;color:var(--green);display:block;margin-bottom:12px}
+.section-title{font-family:'Fraunces',serif;font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:700;letter-spacing:-0.5px;line-height:1.15;margin-bottom:14px}
+.section-sub{color:var(--muted2);font-size:0.95rem;line-height:1.75;max-width:480px;font-weight:300}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.feat-card{background:var(--card);border:1px solid var(--border2);border-radius:16px;padding:28px;transition:transform .3s,border-color .3s}
+.feat-card:hover{transform:translateY(-5px);border-color:rgba(212,175,55,0.2)}
+.feat-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:18px}
+.feat-icon.gold{background:rgba(212,175,55,0.1);border:1px solid rgba(212,175,55,0.15)}
+.feat-icon.green{background:rgba(29,184,138,0.1);border:1px solid rgba(29,184,138,0.15)}
+.feat-title{font-weight:600;font-size:0.95rem;margin-bottom:8px}
+.feat-desc{font-size:0.82rem;color:var(--muted2);line-height:1.65;font-weight:300}
+
+/* HOW IT WORKS */
+.hiw{padding:90px 40px;background:var(--navy);border-top:1px solid var(--border2);border-bottom:1px solid var(--border2)}
+.hiw-inner{max-width:1100px;margin:0 auto}
+.steps-row{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:52px}
+.step-card{background:var(--card);border:1px solid var(--border2);border-radius:16px;padding:32px;position:relative;transition:border-color .3s}
+.step-card:hover{border-color:rgba(212,175,55,0.2)}
+.step-num{font-family:'Fraunces',serif;font-size:3.5rem;font-weight:700;color:rgba(212,175,55,0.08);position:absolute;top:16px;right:20px;line-height:1}
+.step-ico{font-size:1.8rem;margin-bottom:16px;display:block}
+.step-title{font-weight:600;font-size:1rem;margin-bottom:10px;color:var(--gold-light)}
+.step-desc{font-size:0.83rem;color:var(--muted2);line-height:1.65;font-weight:300}
+.step-connector{display:none}
+
+/* MEMBERSHIP FEE */
+.membership{padding:90px 40px;max-width:1100px;margin:0 auto}
+.mem-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:52px}
+.mem-card{background:var(--card2);border:1px solid rgba(212,175,55,0.2);border-radius:20px;padding:40px;position:relative;overflow:hidden}
+.mem-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.mem-price{font-family:'Fraunces',serif;font-size:3.5rem;font-weight:700;color:var(--gold2);margin-bottom:4px}
+.mem-price small{font-family:'Sora',sans-serif;font-size:1rem;font-weight:300;color:var(--muted2)}
+.mem-label{font-size:0.72rem;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-bottom:24px}
+.mem-perks{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:28px}
+.mem-perks li{display:flex;align-items:center;gap:10px;font-size:0.875rem;color:var(--muted2)}
+.mem-perks li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0}
+.mem-info{display:flex;flex-direction:column;gap:20px}
+.mem-info-item{display:flex;align-items:flex-start;gap:14px}
+.mem-info-ico{width:40px;height:40px;background:rgba(29,184,138,0.08);border:1px solid rgba(29,184,138,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.mem-info-title{font-weight:600;font-size:0.875rem;margin-bottom:4px}
+.mem-info-desc{font-size:0.8rem;color:var(--muted2);line-height:1.6;font-weight:300}
+
+/* TRUST SECTION */
+.trust{padding:60px 40px;background:var(--navy);border-top:1px solid var(--border2)}
+.trust-inner{max-width:1100px;margin:0 auto}
+.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px}
+.trust-card{background:var(--card);border:1px solid var(--border2);border-radius:14px;padding:24px}
+.trust-icon{font-size:1.4rem;margin-bottom:12px;display:block}
+.trust-title{font-weight:600;font-size:0.875rem;margin-bottom:6px}
+.trust-text{font-size:0.78rem;color:var(--muted2);line-height:1.6;font-weight:300}
+
+/* FINAL CTA */
+.final-cta{padding:100px 40px;text-align:center;background:radial-gradient(ellipse at 50% 50%,rgba(212,175,55,0.08),transparent 65%)}
+.final-cta h2{font-family:'Fraunces',serif;font-size:clamp(2rem,5vw,3.8rem);font-weight:700;letter-spacing:-1px;margin-bottom:16px;line-height:1.1}
+.final-cta p{color:var(--muted2);font-size:1rem;line-height:1.7;margin-bottom:36px;max-width:480px;margin-left:auto;margin-right:auto;font-weight:300}
+
+/* FOOTER */
+footer{background:rgba(0,0,0,0.5);border-top:1px solid var(--border2);padding:36px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.footer-logo{display:flex;align-items:center;gap:8px}
+.footer-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+footer p{color:var(--muted);font-size:0.75rem}
+.footer-notice{font-size:0.72rem;color:var(--muted);max-width:400px;line-height:1.5;text-align:right}
+
+/* ── JOIN PAGE ── */
+.join-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 20px;background:radial-gradient(ellipse at 50% 0%,rgba(212,175,55,0.07),transparent 55%)}
+.join-card{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:48px 40px;width:100%;max-width:480px;position:relative}
+.join-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:24px 24px 0 0}
+.join-back{background:none;border:none;color:var(--muted2);font-size:0.8rem;font-family:'Sora',sans-serif;cursor:pointer;display:flex;align-items:center;gap:6px;margin-bottom:28px;padding:0;transition:color .2s}
+.join-back:hover{color:var(--text)}
+.join-logo{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.join-tag{font-size:0.65rem;font-weight:600;text-transform:uppercase;letter-spacing:3px;color:var(--green);margin-bottom:20px;display:block}
+.join-title{font-family:'Fraunces',serif;font-size:1.7rem;font-weight:700;margin-bottom:8px}
+.join-sub{font-size:0.85rem;color:var(--muted2);line-height:1.6;margin-bottom:28px;font-weight:300}
+.bank-box{background:rgba(212,175,55,0.04);border:1px solid rgba(212,175,55,0.15);border-radius:14px;padding:22px;margin-bottom:20px}
+.bank-label{font-size:0.65rem;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-bottom:14px;display:block}
+.bank-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.bank-row:last-child{margin-bottom:0}
+.bank-key{font-size:0.75rem;color:var(--muted2)}
+.bank-val{font-size:0.875rem;font-weight:600;color:var(--text);font-family:monospace;display:flex;align-items:center;gap:8px}
+.copy-btn{background:rgba(212,175,55,0.1);border:1px solid rgba(212,175,55,0.2);color:var(--gold2);font-size:0.65rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 10px;border-radius:6px;cursor:pointer;transition:background .2s;font-family:'Sora',sans-serif}
+.copy-btn:hover{background:rgba(212,175,55,0.2)}
+.copy-btn.copied{background:rgba(29,184,138,0.15);border-color:rgba(29,184,138,0.3);color:var(--green)}
+.amount-badge{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;font-size:1.4rem;font-weight:700;padding:10px 20px;border-radius:10px;display:inline-block;margin-bottom:22px;font-family:'Fraunces',serif}
+.upload-area{border:2px dashed rgba(212,175,55,0.2);border-radius:14px;padding:32px;text-align:center;cursor:pointer;transition:border-color .3s,background .3s;position:relative;margin-bottom:20px}
+.upload-area:hover{border-color:rgba(212,175,55,0.4);background:rgba(212,175,55,0.02)}
+.upload-area input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.upload-preview{width:100%;border-radius:10px;max-height:160px;object-fit:cover;display:none;margin-bottom:12px}
+.upload-ico{font-size:2rem;display:block;margin-bottom:10px}
+.upload-title{font-size:0.875rem;font-weight:600;margin-bottom:4px;color:var(--gold-light)}
+.upload-sub{font-size:0.75rem;color:var(--muted2)}
+.submit-btn{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;border:none;padding:15px;border-radius:10px;font-family:'Sora',sans-serif;font-weight:700;font-size:0.95rem;cursor:pointer;transition:opacity .2s,transform .2s;margin-bottom:16px}
+.submit-btn:hover{opacity:0.88;transform:translateY(-1px)}
+.submit-btn:disabled{opacity:0.4;cursor:not-allowed;transform:none}
+.join-notice{font-size:0.72rem;color:var(--muted);line-height:1.5;text-align:center}
+
+/* ── LOADING PAGE ── */
+.loading-page{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px}
+.load-logo-wrap{display:flex;align-items:center;gap:10px;margin-bottom:48px;justify-content:center}
+.spinner-ring{width:64px;height:64px;border:3px solid rgba(212,175,55,0.12);border-top:3px solid var(--gold2);border-radius:50%;animation:spin 0.85s linear infinite;margin-bottom:28px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.load-title{font-family:'Fraunces',serif;font-size:1.6rem;font-weight:700;margin-bottom:10px}
+.load-sub{font-size:0.85rem;color:var(--muted2);margin-bottom:32px;font-weight:300}
+.progress-bar{width:260px;height:3px;background:rgba(255,255,255,0.06);border-radius:100px;overflow:hidden;margin:0 auto}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:100px;width:0%;transition:width .3s}
+.load-steps{display:flex;flex-direction:column;gap:10px;margin-top:28px;text-align:left}
+.load-step{font-size:0.78rem;color:var(--muted);display:flex;align-items:center;gap:8px;transition:color .3s}
+.load-step.done{color:var(--green)}
+.load-step-ico{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--muted);display:flex;align-items:center;justify-content:center;font-size:0.6rem;flex-shrink:0;transition:all .3s}
+.load-step.done .load-step-ico{border-color:var(--green);background:rgba(29,184,138,0.15);color:var(--green)}
+
+/* ── SUCCESS PAGE ── */
+.success-page{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px;background:radial-gradient(ellipse at 50% 40%,rgba(29,184,138,0.08),transparent 60%)}
+.success-check{width:80px;height:80px;background:rgba(29,184,138,0.12);border:2px solid rgba(29,184,138,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 28px;animation:popIn .6s ease}
+@keyframes popIn{0%{transform:scale(0.5);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+.success-title{font-family:'Fraunces',serif;font-size:2.2rem;font-weight:700;margin-bottom:10px;color:var(--green)}
+.success-sub{font-size:0.95rem;color:var(--muted2);line-height:1.7;margin-bottom:32px;max-width:380px;font-weight:300}
+.success-member-id{background:var(--card);border:1px solid var(--border2);border-radius:12px;padding:16px 24px;display:inline-block;margin-bottom:32px;font-size:0.8rem;color:var(--muted2)}
+.success-member-id strong{color:var(--gold2);font-family:monospace;font-size:1rem}
+
+/* ── DASHBOARD PAGE ── */
+.dashboard{padding:32px 40px;max-width:1000px;margin:0 auto}
+.dash-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:36px;flex-wrap:wrap;gap:16px}
+.dash-welcome{font-size:0.82rem;color:var(--muted2);margin-bottom:4px}
+.dash-name{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:700}
+.dash-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:32px}
+.dash-card{background:var(--card);border:1px solid var(--border2);border-radius:16px;padding:24px;position:relative;overflow:hidden}
+.dash-card.primary{background:linear-gradient(135deg,rgba(212,175,55,0.12),rgba(212,175,55,0.05));border-color:rgba(212,175,55,0.2)}
+.dash-card-label{font-size:0.68rem;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-bottom:10px;display:block}
+.dash-card-value{font-family:'Fraunces',serif;font-size:2rem;font-weight:700;color:var(--gold2);margin-bottom:6px}
+.dash-card-sub{font-size:0.75rem;color:var(--muted2)}
+.dash-card-ico{position:absolute;top:20px;right:20px;font-size:1.5rem;opacity:0.4}
+.progress-section{background:var(--card);border:1px solid var(--border2);border-radius:16px;padding:28px;margin-bottom:24px}
+.prog-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.prog-title{font-weight:600;font-size:0.9rem}
+.prog-pct{font-size:0.8rem;color:var(--gold2);font-weight:600}
+.prog-bar{height:6px;background:rgba(255,255,255,0.06);border-radius:100px;overflow:hidden;margin-bottom:12px}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--green-dim),var(--green));border-radius:100px;width:0%;transition:width 1.5s ease}
+.prog-milestones{display:flex;justify-content:space-between}
+.prog-ms{font-size:0.68rem;color:var(--muted);text-align:center}
+.dash-actions{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+.dash-action{background:var(--card);border:1px solid var(--border2);border-radius:14px;padding:22px;cursor:pointer;transition:border-color .3s,transform .3s;text-align:left}
+.dash-action:hover{border-color:rgba(212,175,55,0.25);transform:translateY(-3px)}
+.dash-action-ico{font-size:1.4rem;margin-bottom:10px;display:block}
+.dash-action-title{font-weight:600;font-size:0.875rem;margin-bottom:4px}
+.dash-action-desc{font-size:0.75rem;color:var(--muted2);font-weight:300}
+.dash-notice{background:rgba(29,184,138,0.06);border:1px solid rgba(29,184,138,0.15);border-radius:12px;padding:18px 20px;font-size:0.8rem;color:var(--muted2);line-height:1.6}
+.dash-notice strong{color:var(--green)}
+.dash-history{background:var(--card);border:1px solid var(--border2);border-radius:16px;padding:24px;margin-top:24px}
+.hist-title{font-weight:600;font-size:0.9rem;margin-bottom:18px}
+.hist-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border2)}
+.hist-row:last-child{border-bottom:none}
+.hist-left{display:flex;align-items:center;gap:12px}
+.hist-ico{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.hist-ico.join{background:rgba(212,175,55,0.1)}
+.hist-label{font-size:0.82rem;font-weight:500}
+.hist-date{font-size:0.72rem;color:var(--muted);margin-top:2px}
+.hist-amount{font-size:0.875rem;font-weight:600;color:var(--green)}
+
+/* ── CONTRIBUTE PAGE ── */
+.contribute-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 20px}
+.contrib-card{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:44px 38px;width:100%;max-width:460px;position:relative}
+.contrib-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green-dim),var(--green));border-radius:24px 24px 0 0}
+.amount-input-wrap{position:relative;margin-bottom:20px}
+.amount-input-label{font-size:0.68rem;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-bottom:8px;display:block}
+.amount-prefix{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--gold2);font-weight:700;font-size:1rem;margin-top:10px}
+.amount-input{width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--border2);border-radius:10px;padding:14px 18px 14px 34px;color:var(--text);font-family:'Sora',sans-serif;font-size:1.1rem;font-weight:600;outline:none;transition:border-color .2s}
+.amount-input:focus{border-color:rgba(212,175,55,0.4)}
+.amount-input::placeholder{color:var(--muted)}
+
+/* COMMON ELEMENTS */
+.divider{height:1px;background:var(--border2);margin:20px 0}
+.form-label{font-size:0.68rem;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-bottom:8px;display:block}
+.form-input{width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--border2);border-radius:10px;padding:13px 16px;color:var(--text);font-family:'Sora',sans-serif;font-size:0.9rem;outline:none;transition:border-color .2s;margin-bottom:14px}
+.form-input:focus{border-color:rgba(212,175,55,0.3)}
+.form-input::placeholder{color:var(--muted)}
+
+/* REVEAL ANIMATIONS */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+.rv.on{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:14px 18px}
+  .hero{padding:70px 18px 60px}
+  .stats-row{flex-wrap:wrap}
+  .stat{min-width:50%;border-bottom:1px solid var(--border2)}
+  .features,.membership,.hiw,.trust,.final-cta{padding-left:18px;padding-right:18px}
+  .feat-grid,.steps-row,.mem-grid,.trust-grid{grid-template-columns:1fr}
+  .dash-cards,.dash-actions{grid-template-columns:1fr}
+  .dashboard{padding:24px 18px}
+  footer{flex-direction:column;text-align:center}
+  .footer-right{align-items:center}
+  .footer-notice{text-align:center}
+  .join-card,.contrib-card{padding:32px 22px}
+  .hero-btns{flex-direction:column}
+  .btn-primary,.btn-secondary{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="logo">
+    <div class="logo-mark">ET</div>
+    <div class="logo-text">Ever<span>Trust</span></div>
+  </div>
+  <div class="nav-right">
+    <button class="nav-link" onclick="showPage('dashboard')">Dashboard</button>
+    <button class="nav-cta" onclick="showPage('join')">Join Now</button>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════
+     PAGE 1: LANDING
+══════════════════════════════════ -->
+<div class="page active" id="page-landing">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge"><span class="badge-dot"></span>Registered Digital Cooperative · Since 2024</div>
+    <h1>Grow Your Money.<br><em>Together.</em></h1>
+    <p class="hero-sub">EverTrust Cooperative is a members-only digital savings and investment platform built on transparency, structure, and collective financial growth. Save smarter. Borrow easier. Build more.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="showPage('join')">Become a Member →</button>
+      <button class="btn-secondary" onclick="document.getElementById('how-it-works').scrollIntoView({behavior:'smooth'})">See How It Works</button>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-row rv">
+    <div class="stat"><span class="stat-n">₦2.4M+</span><span class="stat-l">Total Contributions</span></div>
+    <div class="stat"><span class="stat-n">480+</span><span class="stat-l">Active Members</span></div>
+    <div class="stat"><span class="stat-n">100%</span><span class="stat-l">Payout Record</span></div>
+    <div class="stat"><span class="stat-n">0</span><span class="stat-l">Hidden Charges</span></div>
+  </div>
+
+  <!-- FEATURES -->
+  <section class="features rv">
+    <div class="section-header">
+      <span class="section-tag">Why EverTrust</span>
+      <h2 class="section-title">Built for people who<br>take money seriously</h2>
+      <p class="section-sub">No get-rich-quick promises. Just a structured, reliable system for growing your money over time — together with others.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div class="feat-icon gold">💰</div>
+        <div class="feat-title">Smart Savings</div>
+        <div class="feat-desc">Contribute at your own pace. Your savings are tracked, structured, and always accounted for within the cooperative.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon green">📋</div>
+        <div class="feat-title">Loan Access</div>
+        <div class="feat-desc">Active members qualify for cooperative loans after consistent contributions. Structured repayment. Low cooperative rates.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon gold">🔒</div>
+        <div class="feat-title">Secure Contributions</div>
+        <div class="feat-desc">Every contribution is logged and verified manually. Full transparency — you always know where your money stands.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon green">⚡</div>
+        <div class="feat-title">Low Fees</div>
+        <div class="feat-desc">Our one-time membership fee covers your lifetime access. No monthly charges. No hidden deductions. What you save, you keep.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <div class="hiw" id="how-it-works">
+    <div class="hiw-inner">
+      <div class="section-header rv">
+        <span class="section-tag">Process</span>
+        <h2 class="section-title">How It Works</h2>
+        <p class="section-sub">Three simple steps to start building your financial future with EverTrust.</p>
+      </div>
+      <div class="steps-row">
+        <div class="step-card rv">
+          <div class="step-num">01</div>
+          <span class="step-ico">🤝</span>
+          <div class="step-title">Join the Cooperative</div>
+          <div class="step-desc">Pay the one-time membership fee of ₦15,000. This registers you as a full member with access to all platform features — savings, loans, and withdrawals.</div>
+        </div>
+        <div class="step-card rv">
+          <div class="step-num">02</div>
+          <span class="step-ico">📈</span>
+          <div class="step-title">Save & Invest</div>
+          <div class="step-desc">Start contributing any amount at any time. Upload your payment proof and watch your balance grow. Consistent savers gain priority access to cooperative loans.</div>
+        </div>
+        <div class="step-card rv">
+          <div class="step-num">03</div>
+          <span class="step-ico">💳</span>
+          <div class="step-title">Withdraw & Access Loans</div>
+          <div class="step-desc">Request withdrawals based on your savings balance. Qualify for structured cooperative loans as your membership matures. Your money, your terms.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEMBERSHIP FEE -->
+  <section class="membership rv">
+    <div class="section-header">
+      <span class="section-tag">Membership</span>
+      <h2 class="section-title">One fee. Lifetime access.</h2>
+      <p class="section-sub">We keep it simple. Pay once, stay forever. No subscriptions, no renewals.</p>
+    </div>
+    <div class="mem-grid">
+      <div class="mem-card">
+        <div class="mem-price">₦15,000 <small>one-time</small></div>
+        <div class="mem-label">Lifetime Membership Fee</div>
+        <ul class="mem-perks">
+          <li>Full savings and investment access</li>
+          <li>Cooperative loan eligibility</li>
+          <li>Withdrawal rights after maturity</li>
+          <li>Member dashboard and transaction history</li>
+          <li>Priority support from cooperative admin</li>
+          <li>Access to future member benefits</li>
+        </ul>
+        <button class="btn-primary" onclick="showPage('join')">Pay & Join Now →</button>
+      </div>
+      <div class="mem-info">
+        <div class="mem-info-item">
+          <div class="mem-info-ico">🔐</div>
+          <div>
+            <div class="mem-info-title">Why the membership fee?</div>
+            <div class="mem-info-desc">The fee filters out unserious individuals and funds the cooperative's administrative infrastructure. It ensures every member is committed to the process.</div>
+          </div>
+        </div>
+        <div class="mem-info-item">
+          <div class="mem-info-ico">📊</div>
+          <div>
+            <div class="mem-info-title">Where does the money go?</div>
+            <div class="mem-info-desc">Membership fees contribute to the cooperative's reserve fund and operating costs. Savings contributions are pooled and managed transparently within the cooperative structure.</div>
+          </div>
+        </div>
+        <div class="mem-info-item">
+          <div class="mem-info-ico">⚖️</div>
+          <div>
+            <div class="mem-info-title">Is my money protected?</div>
+            <div class="mem-info-desc">EverTrust operates on transparent cooperative principles. All contributions are logged and every member can track their balance at any time through the dashboard.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <div class="trust rv">
+    <div class="trust-inner">
+      <span class="section-tag">Transparency</span>
+      <h3 style="font-family:'Fraunces',serif;font-size:1.5rem;font-weight:700;margin-bottom:8px">Our Commitment to You</h3>
+      <p style="color:var(--muted2);font-size:0.875rem;font-weight:300;line-height:1.6;max-width:500px">EverTrust is built on honesty. Here is what you should know before joining.</p>
+      <div class="trust-grid" style="margin-top:28px">
+        <div class="trust-card">
+          <span class="trust-icon">📄</span>
+          <div class="trust-title">Transparency Notice</div>
+          <div class="trust-text">Contributions are pooled within a structured cooperative system. Withdrawals are processed based on your balance and cooperative policy. Not a bank — a community-run financial platform.</div>
+        </div>
+        <div class="trust-card">
+          <span class="trust-icon">⚠️</span>
+          <div class="trust-title">Terms Apply</div>
+          <div class="trust-text">Loan access requires consistent contribution history. Withdrawal timelines depend on cooperative liquidity. Members are advised to read and understand all terms before contributing.</div>
+        </div>
+        <div class="trust-card">
+          <span class="trust-icon">🤝</span>
+          <div class="trust-title">Member Responsibility</div>
+          <div class="trust-text">EverTrust is a cooperative — meaning the members power the system. Every contribution strengthens the platform for everyone. We grow together or not at all.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta rv">
+    <h2>Ready to start building<br>your financial future?</h2>
+    <p>Join EverTrust Cooperative today. One payment. Lifetime membership. Real financial growth.</p>
+    <button class="btn-primary" onclick="showPage('join')">Become a Member →</button>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">
+      <div class="logo-mark">ET</div>
+      <div class="logo-text">Ever<span>Trust</span></div>
+    </div>
+    <div class="footer-right">
+      <p>© EverTrust Cooperative · All rights reserved</p>
+      <div class="footer-notice">EverTrust is a digital cooperative platform. Contributions are not insured by any government body. Members participate with full understanding of cooperative terms and conditions.</div>
+    </div>
+  </footer>
+
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE 2: JOIN / PAYMENT
+══════════════════════════════════ -->
+<div class="page" id="page-join">
+  <div class="join-page">
+    <div class="join-card">
+      <button class="join-back" onclick="showPage('landing')">← Back to Home</button>
+      <div class="join-logo">
+        <div class="logo-mark">ET</div>
+        <div class="logo-text">Ever<span>Trust</span></div>
+      </div>
+      <span class="join-tag">One-Time Membership Payment</span>
+      <div class="join-title">Complete Your<br>Membership</div>
+      <p class="join-sub">Transfer ₦15,000 to the account below, then upload your receipt to activate your membership instantly.</p>
+
+      <div class="amount-badge">₦15,000</div>
+
+      <div class="bank-box">
+        <span class="bank-label">Bank Transfer Details</span>
+        <div class="bank-row">
+          <span class="bank-key">Bank</span>
+          <span class="bank-val">OPay</span>
+        </div>
+        <div class="bank-row">
+          <span class="bank-key">Account Name</span>
+          <span class="bank-val">EverTrust Cooperative</span>
+        </div>
+        <div class="bank-row">
+          <span class="bank-key">Account Number</span>
+          <span class="bank-val">
+            9025301732
+            <button class="copy-btn" onclick="copyText(this,'9025301732')">Copy</button>
+          </span>
+        </div>
+        <div class="bank-row">
+          <span class="bank-key">Reference</span>
+          <span class="bank-val">Your full name</span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <span class="form-label">Upload Payment Receipt</span>
+      <div class="upload-area" id="joinUpload">
+        <input type="file" accept="image/*" onchange="handleJoinUpload(this)"/>
+        <img class="upload-preview" id="joinPreview" src="" alt="Receipt"/>
+        <span class="upload-ico" id="joinUploadIco">🧾</span>
+        <div class="upload-title" id="joinUploadTitle">Upload Payment Screenshot</div>
+        <div class="upload-sub">Tap to select your bank receipt · JPG or PNG</div>
+      </div>
+
+      <div style="background:rgba(255,80,80,0.06);border:1px solid rgba(255,80,80,0.15);border-radius:10px;padding:14px 16px;margin-bottom:16px;font-size:0.78rem;color:#f87171;line-height:1.6">⚠️ <strong>Important:</strong> Only upload a genuine bank payment receipt. Uploading a fake image is considered fraud and will result in a <strong>permanent account ban.</strong></div>
+      <label style="display:flex;align-items:flex-start;gap:10px;margin-bottom:18px;cursor:pointer"><input type="checkbox" id="joinConfirmCheck" onchange="toggleJoinSubmit()" style="margin-top:3px;accent-color:#D4AF37;width:16px;height:16px;flex-shrink:0"/><span style="font-size:0.78rem;color:#9CA3AF;line-height:1.6">I confirm this is a <strong style="color:#EDF0F7">genuine bank payment receipt</strong> for ₦15,000 transferred to EverTrust Cooperative. Submitting a false receipt violates cooperative terms.</span></label>
+      <button class="submit-btn" id="joinSubmitBtn" onclick="submitJoinPayment()" disabled>Submit for Manual Review</button>
+      <div class="join-notice">By submitting, you agree to EverTrust's terms. All receipts are manually reviewed before membership is activated.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE 3: LOADING / VERIFYING
+══════════════════════════════════ -->
+<div class="page" id="page-loading">
+  <div class="loading-page">
+    <div class="load-logo-wrap">
+      <div class="logo-mark">ET</div>
+      <div class="logo-text" style="font-family:'Fraunces',serif;font-weight:600;font-size:1.1rem">Ever<span style="color:var(--gold2)">Trust</span></div>
+    </div>
+    <div class="spinner-ring"></div>
+    <div class="load-title">Verifying your payment…</div>
+    <div class="load-sub">Please wait while we confirm your transaction</div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="load-steps" id="loadSteps">
+      <div class="load-step" id="lstep1"><div class="load-step-ico">1</div>Receipt received</div>
+      <div class="load-step" id="lstep2"><div class="load-step-ico">2</div>Checking payment details</div>
+      <div class="load-step" id="lstep3"><div class="load-step-ico">3</div>Activating your membership</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE 4: SUCCESS
+══════════════════════════════════ -->
+<div class="page" id="page-success">
+  <div class="success-page">
+    <div class="success-check">✓</div>
+    <div class="success-title">Payment Successful</div>
+    <p class="success-sub">Welcome to EverTrust Cooperative. Your membership has been activated. You can now start saving and building your financial future.</p>
+    <div class="success-member-id">Member ID: <strong id="memberId">ET-#48291</strong></div>
+    <button class="btn-primary" onclick="showPage('dashboard')">Go to Dashboard →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE 5: DASHBOARD
+══════════════════════════════════ -->
+<div class="page" id="page-dashboard">
+  <div class="dashboard">
+    <div class="dash-header">
+      <div>
+        <div class="dash-welcome">Good day, Member</div>
+        <div class="dash-name">My EverTrust Dashboard</div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <span style="font-size:0.72rem;color:var(--green);background:rgba(29,184,138,0.1);border:1px solid rgba(29,184,138,0.2);padding:5px 12px;border-radius:100px;font-weight:600">● Active Member</span>
+      </div>
+    </div>
+
+    <div class="dash-cards">
+      <div class="dash-card primary">
+        <div class="dash-card-ico">💰</div>
+        <span class="dash-card-label">Total Savings</span>
+        <div class="dash-card-value">₦0.00</div>
+        <div class="dash-card-sub">Start contributing to grow your balance</div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-ico">📋</div>
+        <span class="dash-card-label">Loan Eligibility</span>
+        <div class="dash-card-value" style="font-size:1.2rem;color:var(--muted2)">Pending</div>
+        <div class="dash-card-sub">Requires 3 contributions minimum</div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-ico">🏅</div>
+        <span class="dash-card-label">Member Status</span>
+        <div class="dash-card-value" style="font-size:1.2rem;color:var(--green)">Active</div>
+        <div class="dash-card-sub">Member since today</div>
+      </div>
+    </div>
+
+    <div class="progress-section">
+      <div class="prog-header">
+        <div class="prog-title">Savings Progress</div>
+        <div class="prog-pct" id="progPct">0%</div>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" id="dashProgFill"></div></div>
+      <div class="prog-milestones">
+        <div class="prog-ms">₦0<br>Start</div>
+        <div class="prog-ms">₦25K<br>Bronze</div>
+        <div class="prog-ms">₦50K<br>Silver</div>
+        <div class="prog-ms">₦100K<br>Gold</div>
+        <div class="prog-ms">₦200K<br>Elite</div>
+      </div>
+    </div>
+
+    <div class="dash-actions">
+      <div class="dash-action" onclick="showPage('contribute')">
+        <span class="dash-action-ico">➕</span>
+        <div class="dash-action-title">Start Saving / Invest</div>
+        <div class="dash-action-desc">Make a contribution and upload your receipt</div>
+      </div>
+      <div class="dash-action" onclick="alert('Loan access opens after 3 contributions. Keep saving!')">
+        <span class="dash-action-ico">📋</span>
+        <div class="dash-action-title">Apply for Loan</div>
+        <div class="dash-action-desc">Available after consistent contributions</div>
+      </div>
+      <div class="dash-action" onclick="alert('Withdrawals open after your savings mature. Check back soon.')">
+        <span class="dash-action-ico">💸</span>
+        <div class="dash-action-title">Request Withdrawal</div>
+        <div class="dash-action-desc">Available after maturity period</div>
+      </div>
+      <div class="dash-action" onclick="alert('Support: contact@evertrust.coop')">
+        <span class="dash-action-ico">💬</span>
+        <div class="dash-action-title">Member Support</div>
+        <div class="dash-action-desc">Get help from cooperative admin</div>
+      </div>
+    </div>
+
+    <div class="dash-notice">
+      <strong>Getting started:</strong> Make your first contribution to begin building your savings balance. Every contribution is manually verified and logged to your account within 24 hours.
+    </div>
+
+    <div class="dash-history">
+      <div class="hist-title">Transaction History</div>
+      <div class="hist-row">
+        <div class="hist-left">
+          <div class="hist-ico join">🤝</div>
+          <div>
+            <div class="hist-label">Membership Registration</div>
+            <div class="hist-date">Today</div>
+          </div>
+        </div>
+        <div class="hist-amount">₦15,000</div>
+      </div>
+      <div style="text-align:center;padding:20px;font-size:0.8rem;color:var(--muted)">No savings contributions yet. Start saving to see your history here.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE 6: CONTRIBUTE / SECOND PAYMENT
+══════════════════════════════════ -->
+<div class="page" id="page-contribute">
+  <div class="contribute-page">
+    <div class="contrib-card">
+      <button class="join-back" onclick="showPage('dashboard')">← Back to Dashboard</button>
+      <div class="join-logo">
+        <div class="logo-mark">ET</div>
+        <div class="logo-text">Ever<span>Trust</span></div>
+      </div>
+      <span class="join-tag" style="color:var(--green)">Savings Contribution</span>
+      <div class="join-title">Start Growing<br>Your Money</div>
+      <p class="join-sub">Enter the amount you want to save, transfer to our account, and upload your receipt. Simple.</p>
+
+      <div class="amount-input-wrap">
+        <span class="amount-input-label">Amount to Save</span>
+        <span class="amount-prefix">₦</span>
+        <input class="amount-input" id="contribAmount" type="number" placeholder="Enter amount" min="1000"/>
+      </div>
+
+      <div class="bank-box">
+        <span class="bank-label">Transfer Details</span>
+        <div class="bank-row">
+          <span class="bank-key">Bank</span>
+          <span class="bank-val">OPay</span>
+        </div>
+        <div class="bank-row">
+          <span class="bank-key">Account</span>
+          <span class="bank-val">
+            9025301732
+            <button class="copy-btn" onclick="copyText(this,'9025301732')">Copy</button>
+          </span>
+        </div>
+        <div class="bank-row">
+          <span class="bank-key">Reference</span>
+          <span class="bank-val">SAVINGS + your name</span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <span class="form-label">Upload Payment Receipt</span>
+      <div class="upload-area" id="contribUpload">
+        <input type="file" accept="image/*" onchange="handleContribUpload(this)"/>
+        <img class="upload-preview" id="contribPreview" src="" alt="Receipt"/>
+        <span class="upload-ico" id="contribUploadIco">🧾</span>
+        <div class="upload-title" id="contribUploadTitle">Upload Payment Screenshot</div>
+        <div class="upload-sub">Tap to select your receipt · JPG or PNG</div>
+      </div>
+
+      <div style="background:rgba(255,80,80,0.06);border:1px solid rgba(255,80,80,0.15);border-radius:10px;padding:14px 16px;margin-bottom:16px;font-size:0.78rem;color:#f87171;line-height:1.6">⚠️ <strong>Important:</strong> Only upload a genuine bank payment receipt. Uploading a fake image is considered fraud and will result in a <strong>permanent account ban.</strong></div>
+      <label style="display:flex;align-items:flex-start;gap:10px;margin-bottom:18px;cursor:pointer"><input type="checkbox" id="contribConfirmCheck" onchange="toggleContribSubmit()" style="margin-top:3px;accent-color:#D4AF37;width:16px;height:16px;flex-shrink:0"/><span style="font-size:0.78rem;color:#9CA3AF;line-height:1.6">I confirm this is a <strong style="color:#EDF0F7">genuine bank payment receipt</strong> for the amount I entered above. Submitting a false receipt violates cooperative terms.</span></label>
+      <button class="submit-btn" id="contribSubmitBtn" onclick="submitContrib()" disabled>Submit Contribution</button>
+      <div class="join-notice">Your contribution will be verified and added to your savings balance within 24 hours.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── PAGE NAVIGATION ──
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  window.scrollTo(0,0);
+  if(name==='dashboard'){
+    setTimeout(function(){
+      var f=document.getElementById('dashProgFill');
+      if(f)f.style.width='0%';
+    },600);
+  }
+}
+
+// ── COPY TEXT ──
+function copyText(btn,text){
+  navigator.clipboard.writeText(text).then(function(){
+    btn.textContent='Copied ✔';btn.classList.add('copied');
+    setTimeout(function(){btn.textContent='Copy';btn.classList.remove('copied');},3000);
+  }).catch(function(){
+    var ta=document.createElement('textarea');ta.value=text;
+    document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);
+    btn.textContent='Copied ✔';btn.classList.add('copied');
+    setTimeout(function(){btn.textContent='Copy';btn.classList.remove('copied');},3000);
+  });
+}
+
+// ── JOIN UPLOAD ──
+var joinFileUploaded=false;
+function handleJoinUpload(input){
+  if(input.files&&input.files[0]){
+    var reader=new FileReader();
+    reader.onload=function(e){
+      var preview=document.getElementById('joinPreview');
+      preview.src=e.target.result;
+      preview.style.display='block';
+      document.getElementById('joinUploadIco').style.display='none';
+      document.getElementById('joinUploadTitle').textContent='Receipt uploaded ✓';
+      joinFileUploaded=true;
+      toggleJoinSubmit();
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+function toggleJoinSubmit(){
+  var checked=document.getElementById('joinConfirmCheck')&&document.getElementById('joinConfirmCheck').checked;
+  document.getElementById('joinSubmitBtn').disabled=!(joinFileUploaded&&checked);
+}
+
+// ── CONTRIB UPLOAD ──
+var contribFileUploaded=false;
+function handleContribUpload(input){
+  if(input.files&&input.files[0]){
+    var reader=new FileReader();
+    reader.onload=function(e){
+      var preview=document.getElementById('contribPreview');
+      preview.src=e.target.result;
+      preview.style.display='block';
+      document.getElementById('contribUploadIco').style.display='none';
+      document.getElementById('contribUploadTitle').textContent='Receipt uploaded ✓';
+      contribFileUploaded=true;
+      toggleContribSubmit();
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+function toggleContribSubmit(){
+  var checked=document.getElementById('contribConfirmCheck')&&document.getElementById('contribConfirmCheck').checked;
+  document.getElementById('contribSubmitBtn').disabled=!(contribFileUploaded&&checked);
+}
+
+// ── JOIN PAYMENT SUBMIT ──
+function submitJoinPayment(){
+  showPage('loading');
+  runLoadingSequence(function(){
+    var id='ET-#'+Math.floor(10000+Math.random()*90000);
+    document.getElementById('memberId').textContent=id;
+    showPage('success');
+  });
+}
+
+// ── CONTRIB SUBMIT ──
+function submitContrib(){
+  showPage('loading');
+  runLoadingSequence(function(){
+    showPage('dashboard');
+    setTimeout(function(){
+      alert('✓ Contribution submitted successfully! Your balance will be updated within 24 hours after verification.');
+    },400);
+  });
+}
+
+// ── LOADING SEQUENCE ──
+function runLoadingSequence(callback){
+  var fill=document.getElementById('progressFill');
+  var s1=document.getElementById('lstep1');
+  var s2=document.getElementById('lstep2');
+  var s3=document.getElementById('lstep3');
+  // Reset
+  fill.style.width='0%';
+  s1.classList.remove('done');s2.classList.remove('done');s3.classList.remove('done');
+
+  var pct=0;
+  var interval=setInterval(function(){
+    pct+=1;
+    fill.style.width=pct+'%';
+    if(pct===20) s1.classList.add('done');
+    if(pct===55) s2.classList.add('done');
+    if(pct===90) s3.classList.add('done');
+    if(pct>=100){
+      clearInterval(interval);
+      setTimeout(callback,400);
+    }
+  },70);
+}
+
+// ── SCROLL REVEAL ──
+var rvs=document.querySelectorAll('.rv');
+var obs=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target);}
+  });
+},{threshold:0.07});
+rvs.forEach(function(r){obs.observe(r);});
+</script>
+</body>
+</html>
